@@ -1,0 +1,20 @@
+class BankAccount:
+    def __init__(self, owner, balance=0):
+      self.owner = owner
+      self.balance = balance
+    def deposit(self,amount):
+      self.balance = self.balance + amount
+    def withdraw(self,amount):
+      if amount > self.balance:
+        return False
+      self.balance = self.balance - amount
+      return True
+    def statement(self):
+      return self.owner + ": " + str(self.balance)
+
+
+acc = BankAccount("Asha")
+acc.deposit(200)
+print(acc.withdraw(50))
+print(acc.withdraw(500))
+print(acc.statement())
